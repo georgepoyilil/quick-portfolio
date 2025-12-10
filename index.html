@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>George Poyilil - Dark Portfolio</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        html,
+        body,
+        .portfolio-wrapper {
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #a8dadc;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e63946;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            mix-blend-mode: difference;
+        }
+
+        .portfolio-wrapper {
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: #1d3557;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+
+        .bg-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(168, 218, 220, 0.3), transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glitch Effect */
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-2px, 2px);
+            }
+
+            40% {
+                transform: translate(-2px, -2px);
+            }
+
+            60% {
+                transform: translate(2px, 2px);
+            }
+
+            80% {
+                transform: translate(2px, -2px);
+            }
+
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        .glitch {
+            animation: glitch 0.3s infinite;
+            animation-play-state: paused;
+        }
+
+        .glitch:hover {
+            animation-play-state: running;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #264653 0%, #2a9d8f 100%);
+            border: 2px solid #a8dadc;
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 1s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(168, 218, 220, 0.1), transparent);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: #a8dadc;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 2px;
+            font-family: 'Impact', sans-serif;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .header .tagline {
+            font-size: 1.1rem;
+            color: #e63946;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #f1faee;
+            padding: 0.5rem 1rem;
+            background: rgba(168, 218, 220, 0.15);
+            border: 1px solid #a8dadc;
+            border-radius: 4px;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+        }
+
+        .contact-item:hover {
+            background: rgba(168, 218, 220, 0.25);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-item svg {
+            width: 20px;
+            height: 20px;
+            fill: #a8dadc;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Section Styling */
+        .section {
+            background: linear-gradient(135deg, #264653 0%, #2a9d8f 100%);
+            border: 2px solid #a8dadc;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.5s;
+        }
+
+        .section.animate-in {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(168, 218, 220, 0.15), transparent);
+            transition: left 0.5s;
+        }
+
+        .section:hover::before {
+            left: 100%;
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+            color: #f1faee;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #e63946;
+            padding-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+            font-family: 'Impact', sans-serif;
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .section h2::after {
+            content: '▸';
+            position: absolute;
+            right: 0;
+            color: #a8dadc;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Summary Section */
+        .summary-content {
+            font-size: 1.05rem;
+            color: #f1faee;
+            text-align: justify;
+            position: relative;
+            padding-left: 20px;
+            opacity: 0.95;
+        }
+
+        .summary-content::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: #a8dadc;
+            animation: blink 1s infinite;
+        }
+
+        .summary-content p {
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .summary-content p:hover {
+            transform: translateX(10px);
+            opacity: 1;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: linear-gradient(135deg, #457b9d 0%, #1d3557 100%);
+            border: 2px solid #a8dadc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            transform: scale(0.95);
+        }
+
+        .skill-category.animate-in {
+            transform: scale(1);
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #a8dadc, #39e650, #a8dadc);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .skill-category:hover::before {
+            opacity: 0.3;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .skill-category h3 {
+            color: #f1faee;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Impact', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .skill-category p {
+            color: #f1faee;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* Experience Timeline */
+        .experience-item {
+            border-left: 3px solid #e63946;
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.5s;
+        }
+
+        .experience-item.animate-in {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .experience-item::before {
+            content: '◆';
+            position: absolute;
+            left: -11px;
+            top: 0;
+            color: #e63946;
+            font-size: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .experience-item h3 {
+            color: #f1faee;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Impact', sans-serif;
+            word-wrap: break-word;
+        }
+
+        .experience-item .company {
+            color: #a8dadc;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-size: 1.1rem;
+        }
+
+        .experience-item .date {
+            color: #e63946;
+            font-style: italic;
+            margin-bottom: 1rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .experience-item ul {
+            margin-left: 1.5rem;
+        }
+
+        .experience-item li {
+            margin-bottom: 0.7rem;
+            color: #f1faee;
+            position: relative;
+            padding-left: 10px;
+            transition: all 0.3s;
+            opacity: 0.9;
+        }
+
+        .experience-item li::before {
+            content: '▹';
+            position: absolute;
+            left: -10px;
+            color: #a8dadc;
+        }
+
+        .experience-item li:hover {
+            transform: translateX(10px);
+            opacity: 1;
+        }
+
+        .impact-box {
+            margin-top: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(168, 218, 220, 0.2), rgba(230, 57, 70, 0.2));
+            border: 2px solid #e63946;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes pulse-border {
+
+            0%,
+            100% {
+                border-color: #e63946;
+            }
+
+            50% {
+                border-color: #a8dadc;
+            }
+        }
+
+        .impact-box strong {
+            color: #f1faee;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-size: 1.2rem;
+        }
+
+        /* Projects */
+        .project-card {
+            background: linear-gradient(135deg, #457b9d 0%, #1d3557 100%);
+            border: 2px solid #a8dadc;
+            border-radius: 8px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s;
+            opacity: 0;
+            transform: rotateX(-10deg);
+            transform-style: preserve-3d;
+        }
+
+        .project-card.animate-in {
+            opacity: 1;
+            transform: rotateX(0);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(168, 218, 220, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            border-color: #e63946;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #f1faee;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Impact', sans-serif;
+            word-wrap: break-word;
+        }
+
+        .project-card .project-link {
+            color: #e63946;
+            text-decoration: none;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .project-card .project-link:hover {
+            color: #a8dadc;
+            transform: translateX(10px);
+        }
+
+        .project-card .tech-stack {
+            margin-top: 1rem;
+            font-style: italic;
+            color: #808080;
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+        }
+
+        /* Education */
+        .education-item {
+            background: linear-gradient(135deg, #457b9d, #1d3557);
+            border: 2px solid #a8dadc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .education-item.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .education-item:hover {
+            transform: translateX(15px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .education-item h3 {
+            color: #f1faee;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Impact', sans-serif;
+        }
+
+        .education-item .institution {
+            color: #a8dadc;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* CTA Button */
+        .cta-section {
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #e63946, #a8dadc);
+            color: #1d3557;
+            padding: 1.2rem 3rem;
+            border: 3px solid #a8dadc;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 900;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Impact', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.08) translateY(-8px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+            border-color: #e63946;
+        }
+
+        /* Languages Section */
+        .languages-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .language-badge {
+            background: linear-gradient(135deg, #457b9d, #1d3557);
+            border: 2px solid #a8dadc;
+            border-radius: 8px;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            color: #f1faee;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .language-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(168, 218, 220, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .language-badge:hover::before {
+            left: 100%;
+        }
+
+        .language-badge:hover {
+            transform: scale(1.08);
+            border-color: #e63946;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #a8dadc, #e63946);
+            z-index: 10000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Particles */
+        .particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: #a8dadc;
+            pointer-events: none;
+            animation: float 3s infinite;
+            box-shadow: 0 0 3px rgba(168, 218, 220, 0.6);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
+
+            .header .tagline {
+                font-size: 0.95rem;
+            }
+
+            .section h2 {
+                font-size: 1.4rem;
+                letter-spacing: 0.5px;
+            }
+
+            .experience-item h3 {
+                font-size: 1.2rem;
+            }
+
+            .project-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+                letter-spacing: 1px;
+            }
+
+            .header {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    <div class="scroll-progress"></div>
+    <div class="bg-animation">
+        <div class="bg-line" style="width: 1px; height: 100%; left: 20%; animation-delay: 0s;"></div>
+        <div class="bg-line" style="width: 1px; height: 100%; left: 40%; animation-delay: 0.5s;"></div>
+        <div class="bg-line" style="width: 1px; height: 100%; left: 60%; animation-delay: 1s;"></div>
+        <div class="bg-line" style="width: 1px; height: 100%; left: 80%; animation-delay: 1.5s;"></div>
+    </div>
+    <div class="portfolio-wrapper">
+        <div class="container"><!-- Header Section -->
+            <div class="header">
+                <h1 id="full-name" class="glitch">GEORGE POYILIL</h1>
+                <p class="tagline">► FULL STACK DEVELOPER | ANGULAR EXPERT | NODE.JS SPECIALIST ◄</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24">
+                            <path
+                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                        </svg><span id="location">Bangalore, India</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24">
+                            <path
+                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg><a href="#" style="color: #e0e0e0; text-decoration: none;"
+                            id="email-link">georgepoyilil@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24">
+                            <path
+                                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                        </svg><span id="phone">+91 9946213542</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+                        </svg><a href="#" target="_blank" rel="noopener noreferrer"
+                            style="color: #e0e0e0; text-decoration: none;" id="github-link">github.com/georgepoyilil</a>
+                    </div>
+                </div>
+            </div><!-- Professional Summary -->
+            <div class="section">
+                <h2 id="summary-title">PROFESSIONAL_SUMMARY</h2>
+                <div class="summary-content">
+                    <p>Hands-on Full Stack Developer (Angular-heavy), with 10 years of experience, including 4.5 years
+                        specializing in Angular, delivering secure, scalable, and high-performance web applications for
+                        fintech and enterprise domains.</p>
+                    <p style="margin-top: 1rem;">Expert in architecting modular frontends, designing RESTful Node.js
+                        backends, and automating CI/CD pipelines across cloud environments. Committed to clean code
+                        practices, modular design, and delivering measurable performance improvements in UI,
+                        reliability, and scalability.</p>
+                </div>
+            </div><!-- Core Competencies -->
+            <div class="section">
+                <h2 id="skills-title">CORE_COMPETENCIES</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>► FRONTEND</h3>
+                        <p>Angular (4–18) • AngularJS • RxJS • NgRx • Bootstrap • HTML5 • CSS3 • Angular Material</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>► BACKEND</h3>
+                        <p>Node.js • Express.js • EJS • REST APIs</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>► DATABASES</h3>
+                        <p>MongoDB • PostgreSQL • Oracle NoSQL</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>► DEVOPS &amp; CLOUD</h3>
+                        <p>Docker • Nginx • AWS EC2 • Azure • GCP • PM2 • GitHub Actions • CI/CD</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>► TOOLS &amp; TESTING</h3>
+                        <p>Git • Bitbucket • Postman • Figma • Jasmine • Karma</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>► AI &amp; AUTOMATION</h3>
+                        <p>Azure AI Services • Azure OpenAI • OCR pipelines • AI-assisted Development</p>
+                    </div>
+                </div>
+            </div><!-- Professional Experience -->
+            <div class="section">
+                <h2 id="experience-title">PROFESSIONAL_EXPERIENCE</h2>
+                <div class="experience-item">
+                    <h3>Software Engineer</h3>
+                    <div class="company">
+                        Whatsloan Fintech Pvt. Ltd., Bangalore
+                    </div>
+                    <div class="date">
+                        March 2021 – Present
+                    </div>
+                    <ul>
+                        <li>Engineered and maintained scalable Angular applications for banking and NBFC clients using
+                            modular architecture and reusable components</li>
+                        <li>Designed NgRx feature stores and effects for predictable state handling, improving UI
+                            stability and maintainability</li>
+                        <li>Optimized asynchronous data handling using advanced RxJS operators (switchMap, mergeMap,
+                            forkJoin, concatMap)</li>
+                        <li>Architected multi-step onboarding forms with OTP verification, dynamic entity handling, and
+                            consent workflows integrated with secure REST APIs</li>
+                        <li>Delivered high-performance UI through lazy loading and Angular Material, improving render
+                            speed by ~30%</li>
+                        <li>Integrated Razorpay Payments with webhook verification and reconciliation logic</li>
+                        <li>Built encryption-aware modules using Azure Key Vault and elliptic-curve cryptography
+                            (X25519)</li>
+                        <li>Implemented unit and integration tests with Jasmine/Karma achieving &gt;85% coverage</li>
+                        <li>Developed a cloud-based income extraction pipeline using Azure OCR + OpenAI GPT-4o-mini,
+                            automating document parsing with 95%+ accuracy</li>
+                        <li>Automated CI/CD pipelines using GitHub Actions for both Angular and Node.js deployments</li>
+                    </ul>
+                    <div class="impact-box"><strong>⚡ IMPACT:</strong> Reduced page load times by ~40% and improved API
+                        response latency by ~25%
+                    </div>
+                </div>
+                <div class="experience-item">
+                    <h3>Freelancer – Frontend Developer</h3>
+                    <div class="company">
+                        Kozhikode
+                    </div>
+                    <div class="date">
+                        July 2020 – February 2021
+                    </div>
+                    <ul>
+                        <li>Delivered responsive UI and reusable HTML/CSS modules for client websites</li>
+                        <li>Optimized front-end layouts and ensured cross-browser compatibility</li>
+                    </ul>
+                </div>
+                <div class="experience-item">
+                    <h3>AV Systems Engineer / Project Engineer</h3>
+                    <div class="company">
+                        Dubai &amp; Kerala
+                    </div>
+                    <div class="date">
+                        2015 – 2020
+                    </div>
+                    <ul>
+                        <li>Designed and managed technical installations for AV systems and control solutions</li>
+                        <li>Gained strong experience in project delivery, client coordination, and documentation</li>
+                    </ul>
+                </div>
+            </div><!-- Key Projects -->
+            <div class="section">
+                <h2 id="projects-title">KEY_PROJECTS</h2>
+                <div class="project-card">
+                    <h3>► PLAY SCHOOL WEBSITE – joyful-juniors.in</h3>
+                    <div class="date">
+                        August 2024 – September 2024
+                    </div>
+                    <p>Built and deployed a static Angular website with an integrated inquiry form</p>
+                    <div class="tech-stack">
+                        TECH_STACK: Angular 18 • Angular Material • HTML • Bootstrap • CSS • GitHub Pages
+                    </div>
+                    <div style="margin-top: 1rem;"><a href="https://joyful-juniors.in" target="_blank"
+                            rel="noopener noreferrer" class="project-link">⟩⟩ VIEW WEBSITE</a> <br><a
+                            href="https://github.com/georgepoyilil/joyful-juniors" target="_blank"
+                            rel="noopener noreferrer" class="project-link">⟩⟩ VIEW REPOSITORY</a>
+                    </div>
+                </div>
+            </div><!-- Education -->
+            <div class="section">
+                <h2 id="education-title">EDUCATION</h2>
+                <div class="education-item">
+                    <h3>► B.TECH</h3>
+                    <div class="institution">
+                        Government Engineering College, Palakkad, Kerala
+                    </div>
+                    <div class="date">
+                        2009 – 2013
+                    </div>
+                </div>
+                <div class="education-item">
+                    <h3>► P.G. DIPLOMA IN INDUSTRIAL AUTOMATION</h3>
+                    <div class="institution">
+                        Prolific, Chennai
+                    </div>
+                    <div class="date">
+                        2013 – 2014
+                    </div>
+                </div>
+            </div><!-- Languages -->
+            <div class="section">
+                <h2>LANGUAGES</h2>
+                <div class="languages-container">
+                    <div class="language-badge">
+                        ENGLISH
+                    </div>
+                    <div class="language-badge">
+                        MALAYALAM
+                    </div>
+                    <div class="language-badge">
+                        HINDI
+                    </div>
+                </div>
+            </div><!-- Call to Action -->
+            <div class="cta-section"><a href="#" class="cta-button" id="cta-button">GET IN TOUCH</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        const defaultConfig = {
+            full_name: "GEORGE POYILIL",
+            location: "Bangalore, India",
+            email: "georgepoyilil@gmail.com",
+            phone: "+91 9946213542",
+            github: "github.com/georgepoyilil",
+            summary_title: "PROFESSIONAL_SUMMARY",
+            skills_title: "CORE_COMPETENCIES",
+            experience_title: "PROFESSIONAL_EXPERIENCE",
+            projects_title: "KEY_PROJECTS",
+            education_title: "EDUCATION",
+            cta_button: "GET IN TOUCH",
+            primary_color: "#7dd3c0",
+            secondary_color: "#ffffff",
+            background_color: "#1d3557",
+            text_color: "#ffffff",
+            accent_color: "#ffa500"
+        };
+
+        async function onConfigChange(config) {
+            const fullName = config.full_name || defaultConfig.full_name;
+            const location = config.location || defaultConfig.location;
+            const email = config.email || defaultConfig.email;
+            const phone = config.phone || defaultConfig.phone;
+            const github = config.github || defaultConfig.github;
+            const summaryTitle = config.summary_title || defaultConfig.summary_title;
+            const skillsTitle = config.skills_title || defaultConfig.skills_title;
+            const experienceTitle = config.experience_title || defaultConfig.experience_title;
+            const projectsTitle = config.projects_title || defaultConfig.projects_title;
+            const educationTitle = config.education_title || defaultConfig.education_title;
+            const ctaButton = config.cta_button || defaultConfig.cta_button;
+
+            document.getElementById('full-name').textContent = fullName;
+            document.getElementById('location').textContent = location;
+
+            const emailLink = document.getElementById('email-link');
+            emailLink.textContent = email;
+            emailLink.href = `mailto:${email}`;
+
+            document.getElementById('phone').textContent = phone;
+
+            const githubLink = document.getElementById('github-link');
+            githubLink.textContent = github;
+            githubLink.href = `https://${github}`;
+
+            document.getElementById('summary-title').textContent = summaryTitle;
+            document.getElementById('skills-title').textContent = skillsTitle;
+            document.getElementById('experience-title').textContent = experienceTitle;
+            document.getElementById('projects-title').textContent = projectsTitle;
+            document.getElementById('education-title').textContent = educationTitle;
+            document.getElementById('cta-button').textContent = ctaButton;
+
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+
+            document.querySelector('.portfolio-wrapper').style.background = backgroundColor;
+            document.querySelector('.header h1').style.color = primaryColor;
+            document.querySelector('.header h1').style.textShadow = `0 0 10px ${primaryColor}, 0 0 20px ${primaryColor}, 0 0 30px ${primaryColor}`;
+            document.querySelector('.tagline').style.color = secondaryColor;
+            document.querySelector('.tagline').style.textShadow = `0 0 5px ${secondaryColor}`;
+
+            document.querySelectorAll('.section h2').forEach(el => {
+                el.style.color = secondaryColor;
+                el.style.borderBottomColor = secondaryColor;
+                el.style.textShadow = `0 0 10px ${secondaryColor}, 0 0 20px ${secondaryColor}`;
+            });
+
+            document.querySelectorAll('.section h2::after').forEach(el => {
+                el.style.color = primaryColor;
+            });
+
+            document.querySelectorAll('.contact-item svg').forEach(el => {
+                el.style.fill = primaryColor;
+                el.style.filter = `drop-shadow(0 0 5px ${primaryColor})`;
+            });
+
+            document.querySelectorAll('.skill-category h3').forEach(el => {
+                el.style.color = primaryColor;
+                el.style.textShadow = `0 0 10px ${primaryColor}`;
+            });
+
+            document.querySelectorAll('.experience-item').forEach(el => {
+                el.style.borderLeftColor = secondaryColor;
+            });
+
+            document.querySelectorAll('.experience-item::before').forEach(el => {
+                el.style.color = secondaryColor;
+                el.style.textShadow = `0 0 10px ${secondaryColor}`;
+            });
+
+            document.querySelectorAll('.experience-item .company').forEach(el => {
+                el.style.color = primaryColor;
+                el.style.textShadow = `0 0 5px ${primaryColor}`;
+            });
+
+            document.querySelectorAll('.experience-item .date').forEach(el => {
+                el.style.color = secondaryColor;
+                el.style.textShadow = `0 0 5px ${secondaryColor}`;
+            });
+
+            document.querySelectorAll('.project-card h3').forEach(el => {
+                el.style.color = primaryColor;
+                el.style.textShadow = `0 0 10px ${primaryColor}`;
+            });
+
+            document.querySelectorAll('.project-card .project-link').forEach(el => {
+                el.style.color = secondaryColor;
+                el.style.textShadow = `0 0 5px ${secondaryColor}`;
+            });
+
+            document.querySelectorAll('.education-item h3').forEach(el => {
+                el.style.color = secondaryColor;
+                el.style.textShadow = `0 0 10px ${secondaryColor}`;
+            });
+
+            document.querySelectorAll('.education-item .institution').forEach(el => {
+                el.style.color = primaryColor;
+                el.style.textShadow = `0 0 5px ${primaryColor}`;
+            });
+
+            document.body.style.color = textColor;
+            document.querySelectorAll('.summary-content p, .experience-item li, .skill-category p').forEach(el => {
+                el.style.color = accentColor;
+            });
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.primary_color || defaultConfig.primary_color,
+                        set: (value) => {
+                            config.primary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            config.secondary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            config.accent_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["full_name", config.full_name || defaultConfig.full_name],
+                ["location", config.location || defaultConfig.location],
+                ["email", config.email || defaultConfig.email],
+                ["phone", config.phone || defaultConfig.phone],
+                ["github", config.github || defaultConfig.github],
+                ["summary_title", config.summary_title || defaultConfig.summary_title],
+                ["skills_title", config.skills_title || defaultConfig.skills_title],
+                ["experience_title", config.experience_title || defaultConfig.experience_title],
+                ["projects_title", config.projects_title || defaultConfig.projects_title],
+                ["education_title", config.education_title || defaultConfig.education_title],
+                ["cta_button", config.cta_button || defaultConfig.cta_button]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+
+        // Scroll Progress Bar
+        const scrollProgress = document.querySelector('.scroll-progress');
+        const portfolioWrapper = document.querySelector('.portfolio-wrapper');
+
+        portfolioWrapper.addEventListener('scroll', () => {
+            const scrollTop = portfolioWrapper.scrollTop;
+            const scrollHeight = portfolioWrapper.scrollHeight - portfolioWrapper.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = scrollPercentage + '%';
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section, .experience-item, .project-card, .education-item, .skill-category').forEach(el => {
+            observer.observe(el);
+        });
+
+        // CTA Button Click
+        document.getElementById('cta-button').addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = window.elementSdk?.config.email || defaultConfig.email;
+            window.open(`mailto:${email}`, '_blank', 'noopener,noreferrer');
+        });
+
+        // Create Particles
+        function createParticles() {
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(particle);
+            }
+        }
+
+        createParticles();
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9abdc9924028801f',t:'MTc2NTM4MDY2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
